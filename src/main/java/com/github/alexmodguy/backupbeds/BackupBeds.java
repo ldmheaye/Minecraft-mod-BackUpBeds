@@ -29,23 +29,4 @@ public class BackupBeds {
         final ModLoadingContext modLoadingContext = ModLoadingContext.get();
         modLoadingContext.registerConfig(ModConfig.Type.COMMON, CONFIG_SPEC);
     }
-
-    public static String getNumberSuffix(int number) {
-        number = number % 10;
-        String str = "";
-        switch (number) {
-            case 1:
-                str = "st";
-                break;
-            case 2:
-                str = "nd";
-                break;
-            case 3:
-                str = "rd";
-                break;
-            default:
-                str = "th";
-        }
-        return str;
-    }
 }
