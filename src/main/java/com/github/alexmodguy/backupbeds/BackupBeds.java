@@ -13,19 +13,16 @@ import java.util.Locale;
 
 @Mod("backupbeds")
 public class BackupBeds {
-    public static final Logger LOGGER = LogManager.getLogger("backupbeds");
-    public static final ModConfigSpec CONFIG_SPEC;
-    public static final BackupBedsConfig CONFIG;
-
-    static {
-        {
-            final Pair<BackupBedsConfig, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(BackupBedsConfig::new);
-            CONFIG = specPair.getLeft();
-            CONFIG_SPEC = specPair.getRight();
-        }
-    }
+    public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
 
     public BackupBeds(ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, CONFIG_SPEC);
+        this.SPAWNPOINT_MAX_COUNT = GameRules.registerBoolean(
+                Identifier.fromNamespaceAndPath(
+                        "minecraft",
+                        "spawnpoint_max_count"
+                ).toString(),
+                GameRuleCategory.PLAYER,
+                3,1,128
+        );
     }
 }
