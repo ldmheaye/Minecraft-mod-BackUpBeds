@@ -29,6 +29,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     @Shadow public abstract void sendSystemMessage(Component component);
 	@Shadow private RespawnConfig respawnConfig;
 	@Shadow private MinecraftServer server;
+	@Shadow private Component SPAWN_SET_MESSAGE;
 	
     private Stack<RespawnConfig> beds = new Stack<>();
 
@@ -117,9 +118,9 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                 	return;
                 }
                 switch (beds.size()) {
-                    // case 0:
-                    // 	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
-					// 	break;
+                    case 0:
+                    	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
+						break;
                     case 1:
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
@@ -159,15 +160,19 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 				Optional<ServerPlayer.RespawnPosAngle> respawn = ServerPlayer.findRespawnAndUseSpawnBlock(respawnLevel, respawnConfig, false);
 				if (respawn.isPresent()) {
 					this.respawnConfig = config;
+					this.sendSystemMessage(Component.translatable("bedretA"));
 					return;
 				} else {
 					beds.pop();
+					this.sendSystemMessage(Component.translatable("bedspopA"));
 				}
 			} else {
 				beds.pop();
+				this.sendSystemMessage(Component.translatable("bedspopB"));
 			}
     	}
     	this.respawnConfig = null;
+		this.sendSystemMessage(Component.translatable("bedretB"));
     }
 
     @Inject(method = "Lnet/minecraft/server/level/ServerPlayer;copyRespawnPosition(Lnet/minecraft/server/level/ServerPlayer;)V",
