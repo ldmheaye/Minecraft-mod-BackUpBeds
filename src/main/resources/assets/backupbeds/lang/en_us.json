@@ -1,5 +1,12 @@
 {
-  "message.backupbeds.respawn_set": "%s%s respawn point set",
-  "message.backupbeds.respawn_points_exceeded": "Maximum respawn points exceeded. Remove a previous bed",
-  "message.backupbeds.can_already_respawn_at": "This is your %s%s respawn point"
+  "block.backupbeds.set_spawn_1": "1st respawn point set",
+  "block.backupbeds.set_spawn_2": "2nd respawn point set",
+  "block.backupbeds.set_spawn_3": "3rd respawn point set",
+  "block.backupbeds.set_spawn_n": "%sth respawn point set",
+  "block.backupbeds.respawn_points_exceeded": "Maximum respawn points exceeded",
+  "block.backupbeds.removing_the_oldest_bed": "Removing the oldest bed",
+  "block.backupbeds.can_already_respawn_at_1": "This is your 1st respawn point"
+  "block.backupbeds.can_already_respawn_at_2": "This is your 2nd respawn point"
+  "block.backupbeds.can_already_respawn_at_3": "This is your 3rd respawn point"
+  "block.backupbeds.can_already_respawn_at_n": "This is your %sth respawn point"
 }
