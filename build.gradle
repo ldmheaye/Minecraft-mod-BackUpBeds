@@ -19,10 +19,6 @@ neoForge {
     runs {
         client { client() }
         server { server() }
-        data { 
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
     }
 }
 
