@@ -7,16 +7,28 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.gamerules.GameRule;
 
-@Mod("backupbeds")
-public class BackupBeds {
-    public static GameRule<Integer> SPAWNPOINT_MAX_COUNT = GameRules.registerInteger(
-        Identifier.fromNamespaceAndPath(
-            "minecraft",
-            "spawnpoint_max_count"
-        ).toString(),
-        GameRuleCategory.PLAYER,
-        3,1,128
-    );
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
+@Mod("backupbeds")
+@EventBusSubscriber("backupbeds")
+public class BackupBeds {
+    public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
+    @SubscribeEvent
+    static void registerSetup(RegisterEvent event) {
+        if (event.getRegistry().equals(BuiltInRegistries.GAME_RULE)) {
+            BackupBeds.SPAWNPOINT_MAX_COUNT = GameRules.registerInteger(
+                Identifier.fromNamespaceAndPath(
+                    "minecraft",
+                    "spawnpoint_max_count"
+                ).toString(),
+                GameRuleCategory.PLAYER,
+                3,1,128
+            );
+        }
+    }
+    
     public BackupBeds(ModContainer modContainer) { }
 }
