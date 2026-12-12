@@ -8,8 +8,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayer.RespawnConfig;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,7 +42,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     		return;
     	}
 
-        TypedOutputList<RespawnConfig> listTags = output.list("BackupBeds", RespawnConfig.CODEC);
+        ValueOutput.TypedOutputList<RespawnConfig> listTags = output.list("BackupBeds", RespawnConfig.CODEC);
         Iterator<RespawnConfig> iterator = beds.iterator();
         while (iterator.hasNext()) {
             RespawnConfig pos = iterator.next();
@@ -49,7 +52,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 
     private void readBedsFromTag(ValueInput input){
         beds.clear();
-        TypedInputList<RespawnConfig> children = input.listOrEmpty("BackupBeds", RespawnConfig.CODEC);
+        ValueInput.TypedInputList<RespawnConfig> children = input.listOrEmpty("BackupBeds", RespawnConfig.CODEC);
         for(RespawnConfig child : children){
             beds.push(child);
         }
@@ -105,50 +108,40 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
         if (respawnConfig != null) {
             int i = getBedIndexInStack(respawnConfig);
-            if (beds.size() < BackupBeds.CONFIG.backupBedTrackCount.get() && i == -1) {
+            if (beds.size() < BackupBeds.CONFIG.backupBedTrackCount.get() || i != -1) {
+            	if (i != -1) {
+            		beds.remove(i);
+            	}
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
+                if(!showMessage) {
+                	return;
+                }
                 switch (beds.size()) {
-                    case 0:
-                    	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
-						break;//保留死代码
+                    // case 0:
+                    // 	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
+					// 	break;
                     case 1:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.respawn_set_1"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_1"));
 						break;
                     case 2:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.respawn_set_2"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_2"));
 						break;
                     case 3:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.respawn_set_3"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_3"));
 						break;
                     default:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.respawn_set_n", beds.size()));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_n", beds.size()));
                 }
-            }else if(beds.size() >= BackupBeds.CONFIG.backupBedTrackCount.get() && i == -1){
+            }else{
                 beds.remove(0);
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
-                this.sendSystemMessage(Component.translatable("message.backupbeds.respawn_points_exceeded"));
-                this.sendSystemMessage(Component.translatable("message.backupbeds.removing_the_oldest_bed"));
-            }else{
-            	beds.remove(i);
-            	beds.push(respawnConfig);
-                switch (box.size()) {
-                    case 0:
-                    	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
-						break;//保留死代码
-                    case 1:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.can_already_respawn_at_1"));
-						break;
-                    case 2:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.can_already_respawn_at_2"));
-						break;
-                    case 3:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.can_already_respawn_at_3"));
-						break;
-                    default:
-						this.sendSystemMessage(Component.translatable("message.backupbeds.can_already_respawn_at_n", i));
+                if(!showMessage) {
+                	return;
                 }
+                this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_points_exceeded"));
+                this.sendSystemMessage(Component.translatable("block.backupbeds.removing_the_oldest_bed"));
             }
             ci.cancel();
         }
