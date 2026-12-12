@@ -151,7 +151,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             at = @At(
                     value = "HEAD"
             ))
-    private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir, CallbackInfo ci) {
+    private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir) {
     	for (int i = beds.size()-1 ;i >= 0; i--) {
     		RespawnConfig config = beds.get(i);
     		ServerLevel respawnLevel = this.server.getLevel(RespawnConfig.getDimensionOrDefault(config));
@@ -171,10 +171,11 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     }
 
     @Inject(method = "Lnet/minecraft/server/level/ServerPlayer;copyRespawnPosition(Lnet/minecraft/server/level/ServerPlayer;)V",
-            at = @At(
+            cancellable = true,
+			at = @At(
                     value = "TAIL"
             ))
-    private void backupbeds_copyRespawnPosition(final ServerPlayer player) {
+    private void backupbeds_copyRespawnPosition(final ServerPlayer player, CallbackInfo ci) {
         this.beds.clear();
         this.beds.addAll(((ServerPlayerAccessor)player).getBackupBeds());
     }
