@@ -13,9 +13,6 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = project.neo_version
-    mixin {
-        config "${project.mod_id}.mixins.json"
-    }
     runs {
         client { client() }
         server { server() }
