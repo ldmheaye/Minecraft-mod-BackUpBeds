@@ -2,7 +2,7 @@ package com.github.alexmodguy.backupbeds;
 
 import com.ibm.icu.text.RuleBasedNumberFormat;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.common.ModConfig;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 import org.apache.commons.lang3.tuple.Pair;
