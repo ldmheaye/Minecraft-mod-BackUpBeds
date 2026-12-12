@@ -28,6 +28,7 @@ import java.util.Stack;
 public abstract class ServerPlayerMixin extends Player implements ServerPlayerAccessor {
     @Shadow public abstract void sendSystemMessage(Component component);
 	@Shadow private RespawnConfig respawnConfig;
+	@Shadow private static Component SPAWN_SET_MESSAGE;
 	@Shadow private MinecraftServer server;
     private Stack<RespawnConfig> beds = new Stack<>();
 
@@ -105,7 +106,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             ))
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
 		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
-        if (respawnConfig != null || backupBedTrackCount < 2) {
+        if (respawnConfig != null) {
             int i = getBedIndexInStack(respawnConfig);
             if (beds.size() < backupBedTrackCount || i != -1) {
             	if (i != -1) {
@@ -113,9 +114,16 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             	}
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
-                if((!showMessage) || i == (beds.size()-1)) {
+                if(!showMessage) {
                 	return;
                 }
+				if (backupBedTrackCount < 2) {
+					this.sendSystemMessage(SPAWN_SET_MESSAGE);
+					return;
+				}
+				if (i == (beds.size()-1)) {
+					return;
+				}
                 switch (beds.size()) {
                     case 1:
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
@@ -133,7 +141,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                 beds.remove(0);
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
-                if(!showMessage) {
+                if(!showMessage || backupBedTrackCount < 2) {
                 	return;
                 }
                 this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_points_exceeded"));
