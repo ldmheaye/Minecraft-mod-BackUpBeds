@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer.RespawnConfig;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -33,8 +32,8 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 	
     private Stack<RespawnConfig> beds = new Stack<>();
 
-    public ServerPlayerMixin(final MinecraftServer server, final ServerLevel level, final GameProfile gameProfile, final ClientInformation clientInformation) {
-        super(server, level, gameProfile, clientInformation);
+    public ServerPlayerMixin(final Level level, final GameProfile gameProfile) {
+        super(level, gameProfile);
     }
 
     private void saveBedsToTag(ValueOutput output){
@@ -66,7 +65,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     private int getBedIndexInStack(RespawnConfig respawnConfig) {
         for(int i = beds.size() - 1; i >= 0; i--){
             RespawnConfig respawnCfg = beds.get(i);
-            if(respawnCfg.sSamePosition(respawnConfig)){
+            if(respawnCfg.isSamePosition(respawnConfig)){
                 return i;
             }
         }
@@ -177,6 +176,6 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             ))
     private void backupbeds_copyRespawnPosition(final ServerPlayer player) {
         this.beds.clear();
-        this.beds.addAll(((ServerPlayerAccessor)serverPlayer).getBackupBeds());
+        this.beds.addAll(((ServerPlayerAccessor)player).getBackupBeds());
     }
 }
