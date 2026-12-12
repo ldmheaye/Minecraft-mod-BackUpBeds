@@ -146,7 +146,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
         }
     }
 
-    @Inject(method = "Lnet/minecraft/server/level/ServerPlayer;getRespawnConfig()Lnet/minecraft/server/level/ServerPlayer/RespawnConfig;",
+    @Inject(method = "Lnet/minecraft/server/level/ServerPlayer;getRespawnConfig()Lnet/minecraft/server/level/ServerPlayer$RespawnConfig;",
             cancellable = true,
             at = @At(
                     value = "HEAD"
