@@ -1,7 +1,7 @@
 package com.github.alexmodguy.backupbeds;
 
 import com.ibm.icu.text.RuleBasedNumberFormat;
-import net.neoforged.neoforge.common.ConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.fml.common.Mod;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -12,12 +12,12 @@ import java.util.Locale;
 @Mod("backupbeds")
 public class BackupBeds {
     public static final Logger LOGGER = LogManager.getLogger("backupbeds");
-    public static final ConfigSpec CONFIG_SPEC;
+    public static final ModConfigSpec CONFIG_SPEC;
     public static final BackupBedsConfig CONFIG;
 
     static {
         {
-            final Pair<BackupBedsConfig, ConfigSpec> specPair = new ConfigSpec.Builder().configure(BackupBedsConfig::new);
+            final Pair<BackupBedsConfig, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(BackupBedsConfig::new);
             CONFIG = specPair.getLeft();
             CONFIG_SPEC = specPair.getRight();
         }
