@@ -29,7 +29,6 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     @Shadow public abstract void sendSystemMessage(Component component);
 	@Shadow private RespawnConfig respawnConfig;
 	@Shadow private MinecraftServer server;
-	@Shadow private Component SPAWN_SET_MESSAGE;
 	
     private Stack<RespawnConfig> beds = new Stack<>();
 
@@ -118,9 +117,9 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                 	return;
                 }
                 switch (beds.size()) {
-                    case 0:
-                    	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
-						break;
+      //               case 0:
+      //               	this.sendSystemMessage(Component.translatable("block.minecraft.set_spawn"));
+						// break;
                     case 1:
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
