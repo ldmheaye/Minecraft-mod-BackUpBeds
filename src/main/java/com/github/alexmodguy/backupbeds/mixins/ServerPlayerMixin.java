@@ -104,7 +104,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                     value = "HEAD"
             ))
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
-		final Integer backupBedTrackCount = this.server.worldData.getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
+		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
         if (respawnConfig != null || backupBedTrackCount < 2) {
             int i = getBedIndexInStack(respawnConfig);
             if (beds.size() < backupBedTrackCount || i != -1) {
