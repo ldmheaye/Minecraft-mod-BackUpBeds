@@ -157,24 +157,19 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     		RespawnConfig config = beds.get(i);
     		ServerLevel respawnLevel = this.server.getLevel(RespawnConfig.getDimensionOrDefault(config));
     		if (respawnLevel != null && config != null) {
-				Optional<ServerPlayer.RespawnPosAngle> respawn = ServerPlayer.findRespawnAndUseSpawnBlock(respawnLevel, respawnConfig, false);
+				Optional<ServerPlayer.RespawnPosAngle> respawn = ServerPlayer.findRespawnAndUseSpawnBlock(respawnLevel, config, false);
 				if (respawn.isPresent()) {
 					if (this.respawnConfig == null) {
 						this.respawnConfig = config;
 					}
-					this.sendSystemMessage(Component.translatable("bedretA"));
-					//return;
+					return;
 				} else {
 					beds.remove(i);
-					this.sendSystemMessage(Component.translatable("bedspopA"));
 				}
 			} else {
 				beds.remove(i);
-				this.sendSystemMessage(Component.translatable("bedspopB"));
 			}
     	}
-    	this.respawnConfig = null;
-		this.sendSystemMessage(Component.translatable("bedretB"));
     }
 
     @Inject(method = "Lnet/minecraft/server/level/ServerPlayer;copyRespawnPosition(Lnet/minecraft/server/level/ServerPlayer;)V",
