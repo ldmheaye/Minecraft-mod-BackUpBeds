@@ -29,7 +29,6 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     @Shadow public abstract void sendSystemMessage(Component component);
 	@Shadow private RespawnConfig respawnConfig;
 	@Shadow private MinecraftServer server;
-	
     private Stack<RespawnConfig> beds = new Stack<>();
 
     public ServerPlayerMixin(final Level level, final GameProfile gameProfile) {
@@ -105,7 +104,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                     value = "HEAD"
             ))
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
-        if (respawnConfig != null) {
+        if (respawnConfig != null || BackupBeds.CONFIG.backupBedTrackCount.get() < 2) {
             int i = getBedIndexInStack(respawnConfig);
             if (beds.size() < BackupBeds.CONFIG.backupBedTrackCount.get() || i != -1) {
             	if (i != -1) {
@@ -117,9 +116,6 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                 	return;
                 }
                 switch (beds.size()) {
-      //               case 0:
-      //               	this.sendSystemMessage(Component.translatable("block.minecraft.set_spawn"));
-						// break;
                     case 1:
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
