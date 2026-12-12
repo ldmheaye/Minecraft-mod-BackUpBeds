@@ -124,10 +124,10 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
                     case 2:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_2"));
 						break;
                     case 3:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_3"));
 						break;
                     default:
 						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_n", beds.size()));
@@ -152,21 +152,24 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                     value = "HEAD"
             ))
     private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir) {
+		this.respawnConfig = null;
     	for (int i = beds.size()-1 ;i >= 0; i--) {
     		RespawnConfig config = beds.get(i);
     		ServerLevel respawnLevel = this.server.getLevel(RespawnConfig.getDimensionOrDefault(config));
     		if (respawnLevel != null && config != null) {
 				Optional<ServerPlayer.RespawnPosAngle> respawn = ServerPlayer.findRespawnAndUseSpawnBlock(respawnLevel, respawnConfig, false);
 				if (respawn.isPresent()) {
-					this.respawnConfig = config;
+					if (this.respawnConfig == null) {
+						this.respawnConfig = config;
+					}
 					this.sendSystemMessage(Component.translatable("bedretA"));
-					return;
+					//return;
 				} else {
-					beds.pop();
+					beds.remove(i);
 					this.sendSystemMessage(Component.translatable("bedspopA"));
 				}
 			} else {
-				beds.pop();
+				beds.remove(i);
 				this.sendSystemMessage(Component.translatable("bedspopB"));
 			}
     	}
