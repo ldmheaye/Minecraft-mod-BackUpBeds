@@ -113,7 +113,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             	}
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
-                if(!showMessage) {
+                if((!showMessage) || i == (beds.size()-1)) {
                 	return;
                 }
                 switch (beds.size()) {
@@ -121,16 +121,16 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                     // 	this.sendSystemMessage(this.SPAWN_SET_MESSAGE);
 					// 	break;
                     case 1:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_1"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
                     case 2:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_2"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
                     case 3:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_3"));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_1"));
 						break;
                     default:
-						this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_set_n", beds.size()));
+						this.sendSystemMessage(Component.translatable("block.backupbeds.set_spawn_n", beds.size()));
                 }
             }else{
                 beds.remove(0);
