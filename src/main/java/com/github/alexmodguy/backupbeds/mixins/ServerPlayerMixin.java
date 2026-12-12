@@ -151,7 +151,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             at = @At(
                     value = "HEAD"
             ))
-    private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir) {
+    private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir, CallbackInfo ci) {
     	for (int i = beds.size()-1 ;i >= 0; i--) {
     		RespawnConfig config = beds.get(i);
     		ServerLevel respawnLevel = this.server.getLevel(RespawnConfig.getDimensionOrDefault(config));
