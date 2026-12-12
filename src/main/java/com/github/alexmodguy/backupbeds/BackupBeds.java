@@ -1,19 +1,19 @@
 package com.github.alexmodguy.backupbeds;
 
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.ModContainer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.core.registries.BuiltInRegistries;
 
+import net.neoforged.fml.ModContainer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod("backupbeds")
-@EventBusSubscriber("backupbeds")
+@EventBusSubscriber(modid = "backupbeds")
 public class BackupBeds {
     public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
     @SubscribeEvent
