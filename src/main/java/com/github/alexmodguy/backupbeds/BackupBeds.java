@@ -14,6 +14,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.common.NeoForge;
 
 import com.github.alexmodguy.mediumcore.event.MediumCoreEvents;
@@ -57,7 +59,7 @@ public class BackupBeds {
             RESTORES_DEATH_PUNISHMENT = (ConsumeEffect.Type<RestoresDeathPunishment>) Registry.register(
                 BuiltInRegistries.CONSUME_EFFECT_TYPE, 
                 Identifier.fromNamespaceAndPath("backupbeds", "restores_death_punishment").toString(), 
-                new Type(RestoresDeathPunishment.CODEC, RestoresDeathPunishment.STREAM_CODEC)
+                new ConsumeEffect.Type(RestoresDeathPunishment.CODEC, RestoresDeathPunishment.STREAM_CODEC)
             );
             // RESTORES_DEATH_PUNISHMENT = ConsumeEffect.Type.register(//register为私有方法
             //     Identifier.fromNamespaceAndPath("backupbeds", "restores_death_punishment").toString(),
