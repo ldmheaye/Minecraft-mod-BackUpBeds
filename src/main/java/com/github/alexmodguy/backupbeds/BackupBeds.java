@@ -71,6 +71,6 @@ public class BackupBeds {
     
     public BackupBeds(IEventBus modBus, ModContainer modContainer) {
         NeoForge.EVENT_BUS.register(new MediumCoreEvents());
-        ATTACHMENT_TYPES.register(modEventBus);
+        ATTACHMENT_TYPES.register(modBus);
     }
 }
