@@ -50,9 +50,10 @@ public class MediumCoreEvents {
     }
 
     private static final Identifier MAX_HUNGER_ID = Identifier.fromNamespaceAndPath("food_api", "max_hunger");
-    private static void updateHealth(Player player, int healthModifiedBy) {
+    public static void updateHealth(Player player, int healthModifiedBy) {
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
-        AttributeInstance attribute2 = player.getAttribute(MAX_HUNGER_ID);//依赖模组https://github.com/AxosotleLabs/food-api
+        // 依赖模组https://github.com/AxosotleLabs/food-api
+        AttributeInstance attribute2 = player.getAttribute(BuiltInRegistries.ATTRIBUTE.get(MAX_HUNGER_ID).orElse(null));
         attribute1.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
         attribute1.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
