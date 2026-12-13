@@ -4,7 +4,10 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
 import net.minecraft.world.attribute.modifier.AttributeModifier;
+import net.minecraft.resources.Identifier;
 
 public class MediumCoreEvents {
     private static final Identifier DEATH_PUNISHMENT_MODIFIER_ID = Identifier.fromNamespaceAndPath("backupbeds", "death_punishment_modifier");
