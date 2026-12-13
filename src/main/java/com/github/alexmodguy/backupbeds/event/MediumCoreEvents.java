@@ -7,7 +7,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
-
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -48,9 +48,10 @@ public class MediumCoreEvents {
         }
     }
 
+    private static final Identifier MAX_HUNGER_ID = Identifier.fromNamespaceAndPath("food_api", "max_hunger");
     private static void updateHealth(Player player, int healthModifiedBy) {
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
-        AttributeInstance attribute2 = player.getAttribute(AttributeRegistries.MAX_HUNGER);//依赖模组https://github.com/AxosotleLabs/food-api
+        AttributeInstance attribute2 = player.getAttribute(BuiltInRegistries.ATTRIBUTE.getHolder(MAX_HUNGER_ID).orElse(null));//依赖模组https://github.com/AxosotleLabs/food-api
         attribute1.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
         attribute1.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
