@@ -31,7 +31,7 @@ public class BackupBeds {
             );
         }
         if (event.getRegistry().equals(BuiltInRegistries.GAME_RULE)) {
-            BackupBeds.DEATH_PUNISHMENT_LEVEL = GameRules.registerInteger(
+            BackupBeds.DEATH_PUNISHMENT_SPEED = GameRules.registerInteger(
                 Identifier.fromNamespaceAndPath(
                     "minecraft",
                     "death_punishment_level"
@@ -41,6 +41,11 @@ public class BackupBeds {
             );
         }
     }
-    
-    public BackupBeds(ModContainer modContainer) { }
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "backupbeds");
+    public static final Supplier<AttachmentType<Integer>> DEATH_PUNISHMENT_LEVEL = ATTACHMENT_TYPES.register(
+        "DeathPunishmentLevel", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("DeathPunishmentLevel")).copyOnDeath().build()
+    );
+    public BackupBeds(IEventBus modBus, ModContainer modContainer) {
+        ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
+    }
 }
