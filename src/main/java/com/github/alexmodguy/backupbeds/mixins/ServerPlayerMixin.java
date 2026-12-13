@@ -22,8 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import javax.annotation.Nullable;
 import java.util.Iterator;
 import java.util.Optional;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.Stack;
 
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin extends Player implements ServerPlayerAccessor {
@@ -31,15 +30,14 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 	@Shadow private RespawnConfig respawnConfig;
 	@Shadow private static Component SPAWN_SET_MESSAGE;
 	@Shadow private MinecraftServer server;
-	
+		
 	@Shadow
     private static Optional<ServerPlayer.RespawnPosAngle> findRespawnAndUseSpawnBlock(
         ServerLevel level, RespawnConfig respawnConfig, boolean abcdefg
     ) {
         return Optional.empty(); 
     }
-    
-    private ArrayDeque<RespawnConfig> beds = new ArrayDeque<>();
+    private Stack<RespawnConfig> beds = new Stack<>();
 
     public ServerPlayerMixin(final Level level, final GameProfile gameProfile) {
         super(level, gameProfile);
@@ -62,12 +60,12 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
         beds.clear();
         ValueInput.TypedInputList<RespawnConfig> children = input.listOrEmpty("BackupBeds", RespawnConfig.CODEC);
         for(RespawnConfig child : children){
-            beds.addLast(child);
+            beds.push(child);
         }
     }
 
     @Override
-    public ArrayDeque<RespawnConfig> getBackupBeds(){
+    public Stack<RespawnConfig> getBackupBeds(){
         return beds;
     }
 
@@ -116,7 +114,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
 		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
         if (respawnConfig != null) {
-            ci.cancel();
+			ci.cancel();
             int i = getBedIndexInStack(respawnConfig);
             if (beds.size() < backupBedTrackCount || i != -1) {
             	if (i != -1) {
