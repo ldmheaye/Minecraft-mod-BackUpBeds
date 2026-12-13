@@ -2,10 +2,15 @@ package com.github.alexmodguy.backupbeds;
 
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
+import com.mojang.serialization.Codec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.entity.player.Player;
+import com.github.alexmodguy.mediumcore.event.MediumCoreEvents;
 
 public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
     public static final MapCodec CODEC =
