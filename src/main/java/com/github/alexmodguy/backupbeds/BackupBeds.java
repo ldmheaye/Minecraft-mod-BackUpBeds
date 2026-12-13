@@ -16,6 +16,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @EventBusSubscriber(modid = "backupbeds")
 public class BackupBeds {
     public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
+    public static GameRule<Integer> DEATH_PUNISHMENT_LEVEL;
+    
     @SubscribeEvent
     static void registerSetup(RegisterEvent event) {
         if (event.getRegistry().equals(BuiltInRegistries.GAME_RULE)) {
@@ -29,7 +31,7 @@ public class BackupBeds {
             );
         }
         if (event.getRegistry().equals(BuiltInRegistries.GAME_RULE)) {
-            BackupBeds.SPAWNPOINT_MAX_COUNT = GameRules.registerInteger(
+            BackupBeds.DEATH_PUNISHMENT_LEVEL = GameRules.registerInteger(
                 Identifier.fromNamespaceAndPath(
                     "minecraft",
                     "death_punishment_level"
