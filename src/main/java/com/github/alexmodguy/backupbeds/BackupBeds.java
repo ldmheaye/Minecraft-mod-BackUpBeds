@@ -17,12 +17,19 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 
 import com.github.alexmodguy.mediumcore.event.MediumCoreEvents;
+
+import java.util.function.Supplier;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.Registry;
+
 @Mod("backupbeds")
 @EventBusSubscriber(modid = "backupbeds")
 public class BackupBeds {
     public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
     public static GameRule<Integer> DEATH_PUNISHMENT_SPEED;
     public static ConsumeEffect.Type<RestoresDeathPunishment> RESTORES_DEATH_PUNISHMENT;
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "backupbeds");
     public static final Supplier<AttachmentType<Integer>> DEATH_PUNISHMENT_LEVEL = ATTACHMENT_TYPES.register(
         "DeathPunishmentLevel", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("DeathPunishmentLevel")).copyOnDeath().build()
     );
