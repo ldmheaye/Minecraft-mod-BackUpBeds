@@ -6,6 +6,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.bus.api.SubscribeEvent;
