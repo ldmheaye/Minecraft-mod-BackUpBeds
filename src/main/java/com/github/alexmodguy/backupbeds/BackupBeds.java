@@ -28,6 +28,16 @@ public class BackupBeds {
                 3,1,128
             );
         }
+        if (event.getRegistry().equals(BuiltInRegistries.GAME_RULE)) {
+            BackupBeds.SPAWNPOINT_MAX_COUNT = GameRules.registerInteger(
+                Identifier.fromNamespaceAndPath(
+                    "minecraft",
+                    "death_punishment_level"
+                ).toString(),
+                GameRuleCategory.PLAYER,
+                2,0,19
+            );
+        }
     }
     
     public BackupBeds(ModContainer modContainer) { }
