@@ -59,7 +59,7 @@ public class BackupBeds {
             RESTORES_DEATH_PUNISHMENT = (ConsumeEffect.Type<RestoresDeathPunishment>) Registry.register(
                 BuiltInRegistries.CONSUME_EFFECT_TYPE, 
                 Identifier.fromNamespaceAndPath("backupbeds", "restores_death_punishment"), 
-                new ConsumeEffect.Type(RestoresDeathPunishment.CODEC, RestoresDeathPunishment.STREAM_CODEC)
+                new ConsumeEffect.Type<RestoresDeathPunishment>(RestoresDeathPunishment.CODEC, RestoresDeathPunishment.STREAM_CODEC)
             );
             // RESTORES_DEATH_PUNISHMENT = ConsumeEffect.Type.register(//register为私有方法
             //     Identifier.fromNamespaceAndPath("backupbeds", "restores_death_punishment").toString(),
