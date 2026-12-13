@@ -7,13 +7,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
-import net.minecraft.world.attribute.modifier.AttributeModifier;
+
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.attribute.modifier.FloatModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.server.level.ServerLevel;
 
 import net.axosotle.food_api.register.AttributeRegistries;
 
@@ -50,14 +51,14 @@ public class MediumCoreEvents {
     private static void updateHealth(Player player, int healthModifiedBy) {
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
         AttributeInstance attribute2 = player.getAttribute(AttributeRegistries.MAX_HUNGER);//依赖模组https://github.com/AxosotleLabs/food-api
-        attribute1.removePermanentModifier(DEATH_PUNISHMENT_MODIFIER_ID);
-        attribute1.addPermanentModifier(AttributeModifier.crate(
+        attribute1.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
+        attribute1.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
             AttributeModifier.OperationId.ADD
         ));
-        attribute2.removePermanentModifier(DEATH_PUNISHMENT_MODIFIER_ID);
-        attribute2.addPermanentModifier(AttributeModifier.crate(
+        attribute2.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
+        attribute2.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
             AttributeModifier.OperationId.ADD
