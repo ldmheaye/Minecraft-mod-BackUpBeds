@@ -13,12 +13,10 @@ import net.minecraft.world.entity.player.Player;
 import com.github.alexmodguy.mediumcore.event.MediumCoreEvents;
 
 public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
-    public static final MapCodec CODEC =
-        RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                Codec.INT.fieldOf("amount").forGetter(RestoresDeathPunishment::amount)
-            ).apply(instance, RestoresDeathPunishment::new)
-        );
+    public static final MapCodec<RestoresDeathPunishment> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.INT.fieldOf("amount").forGetter(RestoresDeathPunishment::amount)
+        ).apply(instance, RestoresDeathPunishment::new)
+    );
 
     public static final StreamCodec STREAM_CODEC =
         StreamCodec.composite(
