@@ -15,7 +15,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.server.level.ServerLevel;
-
+import net.minecraft.world.level.Level;
 
 public class MediumCoreEvents {
     private static final Identifier DEATH_PUNISHMENT_MODIFIER_ID = Identifier.fromNamespaceAndPath("backupbeds", "death_punishment_modifier");
@@ -31,11 +31,13 @@ public class MediumCoreEvents {
 
     @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
-        Level level = player.level();
-        if (event.getEntity() instanceof Player player && level instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel) level;
-            final Integer deathPunishmentLevel = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
-            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Math.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,19));
+        if (event.getEntity() instanceof Player player) {
+            Level level = player.level();
+            if (level instanceof ServerLevel) {
+                ServerLevel serverLevel = (ServerLevel) level;
+                final Integer deathPunishmentLevel = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
+                player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Math.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,19));
+            }
         }
     }
 
@@ -50,18 +52,18 @@ public class MediumCoreEvents {
     private static final Identifier MAX_HUNGER_ID = Identifier.fromNamespaceAndPath("food_api", "max_hunger");
     private static void updateHealth(Player player, int healthModifiedBy) {
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
-        AttributeInstance attribute2 = player.getAttribute(BuiltInRegistries.ATTRIBUTE.getHolder(MAX_HUNGER_ID).orElse(null));//依赖模组https://github.com/AxosotleLabs/food-api
+        AttributeInstance attribute2 = player.getAttribute(MAX_HUNGER_ID);//依赖模组https://github.com/AxosotleLabs/food-api
         attribute1.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
         attribute1.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
-            AttributeModifier.OperationId.ADD
+            AttributeModifier.Operation.ADD_VALUE
         ));
         attribute2.removeModifier(DEATH_PUNISHMENT_MODIFIER_ID);
         attribute2.addPermanentModifier(new AttributeModifier(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
-            AttributeModifier.OperationId.ADD
+            AttributeModifier.Operation.ADD_VALUE
         ));
         player.setHealth(Math.clamp(player.getHealth(), 0, player.getMaxHealth()));
         
