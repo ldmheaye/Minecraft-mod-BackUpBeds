@@ -18,3 +18,11 @@ neoForge {
         server { server() }
     }
 }
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    compileOnly "maven.modrinth:food-api:1.3.0"
+}
