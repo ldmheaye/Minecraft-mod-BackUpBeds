@@ -1,5 +1,5 @@
 package com.github.alexmodguy.mediumcore.event;
-import net.minecraft.world.entity.player.Player;
+import com.github.alexmodguy.backupbeds.BackupBeds;
 
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -9,6 +9,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import net.minecraft.world.attribute.modifier.AttributeModifier;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.attribute.modifier.FloatModifier;
+
+import net.axosotle.food_api.register.AttributeRegistries;
 
 public class MediumCoreEvents {
     private static final Identifier DEATH_PUNISHMENT_MODIFIER_ID = Identifier.fromNamespaceAndPath("backupbeds", "death_punishment_modifier");
@@ -24,9 +31,11 @@ public class MediumCoreEvents {
 
     @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
-        if (event.getEntity() instanceof Player player && !player.level().isClientSide()) {
-            final Integer deathPunishmentLevel = this.server.getWorldData().getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
-            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Mth.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,19));
+        Level level = player.level();
+        if (event.getEntity() instanceof Player player && level instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel) level;
+            final Integer deathPunishmentLevel = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
+            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Math.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,19));
         }
     }
 
@@ -42,20 +51,20 @@ public class MediumCoreEvents {
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
         AttributeInstance attribute2 = player.getAttribute(AttributeRegistries.MAX_HUNGER);//依赖模组https://github.com/AxosotleLabs/food-api
         attribute1.removePermanentModifier(DEATH_PUNISHMENT_MODIFIER_ID);
-        attribute1.addPermanentModifier(new AttributeModifier(
+        attribute1.addPermanentModifier(AttributeModifier.crate(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
-            AttributeModifier.Operation.ADD_VALUE
+            AttributeModifier.OperationId.ADD
         ));
         attribute2.removePermanentModifier(DEATH_PUNISHMENT_MODIFIER_ID);
-        attribute2.addPermanentModifier(new AttributeModifier(
+        attribute2.addPermanentModifier(AttributeModifier.crate(
             DEATH_PUNISHMENT_MODIFIER_ID,
             -healthModifiedBy,
-            AttributeModifier.Operation.ADD_VALUE
+            AttributeModifier.OperationId.ADD
         ));
-        player.setHealth(Mth.clamp(player.getHealth(), 0, player.getMaxHealth()));
+        player.setHealth(Math.clamp(player.getHealth(), 0, player.getMaxHealth()));
         
         player.getFoodData().setFoodLevel(Math.clamp(player.getFoodData().getFoodLevel(), 0, 20-healthModifiedBy));
-        player.getFoodData().setSaturation(Math.clamp(player.getFoodData().getSaturation(), 0, 20-healthModifiedBy));
+        player.getFoodData().setSaturation(Math.clamp(player.getFoodData().getSaturationLevel(), 0, 20-healthModifiedBy));
     }
 }
