@@ -22,7 +22,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import javax.annotation.Nullable;
 import java.util.Iterator;
 import java.util.Optional;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin extends Player implements ServerPlayerAccessor {
@@ -30,7 +31,15 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 	@Shadow private RespawnConfig respawnConfig;
 	@Shadow private static Component SPAWN_SET_MESSAGE;
 	@Shadow private MinecraftServer server;
-    private Stack<RespawnConfig> beds = new Stack<>();
+	
+	@Shadow
+    private static Optional<ServerPlayer.RespawnPosAngle> findRespawnAndUseSpawnBlock(
+        ServerLevel level, RespawnConfig respawnConfig, boolean abcdefg
+    ) {
+        return Optional.empty(); 
+    }
+    
+    private ArrayDeque<RespawnConfig> beds = new ArrayDeque<>();
 
     public ServerPlayerMixin(final Level level, final GameProfile gameProfile) {
         super(level, gameProfile);
@@ -53,12 +62,12 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
         beds.clear();
         ValueInput.TypedInputList<RespawnConfig> children = input.listOrEmpty("BackupBeds", RespawnConfig.CODEC);
         for(RespawnConfig child : children){
-            beds.push(child);
+            beds.addLast(child);
         }
     }
 
     @Override
-    public Stack<RespawnConfig> getBackupBeds(){
+    public ArrayDeque<RespawnConfig> getBackupBeds(){
         return beds;
     }
 
@@ -107,6 +116,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
     private void backupbeds_setRespawnPosition(final RespawnConfig respawnConfig, final boolean showMessage, CallbackInfo ci) {
 		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
         if (respawnConfig != null) {
+            ci.cancel();
             int i = getBedIndexInStack(respawnConfig);
             if (beds.size() < backupBedTrackCount || i != -1) {
             	if (i != -1) {
@@ -141,13 +151,16 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
                 beds.remove(0);
                 beds.push(respawnConfig);
                 this.respawnConfig = respawnConfig;
-                if(!showMessage || backupBedTrackCount < 2) {
+                if(!showMessage) {
                 	return;
                 }
+				if (backupBedTrackCount < 2) {
+					this.sendSystemMessage(SPAWN_SET_MESSAGE);
+					return;
+				}
                 this.sendSystemMessage(Component.translatable("block.backupbeds.respawn_points_exceeded"));
                 this.sendSystemMessage(Component.translatable("block.backupbeds.removing_the_oldest_bed"));
             }
-            ci.cancel();
         }
     }
 
@@ -158,11 +171,15 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
             ))
     private void backupbeds_getRespawnConfig(CallbackInfoReturnable<RespawnConfig> cir) {
 		this.respawnConfig = null;
+		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
+    	while (beds.size() > backupBedTrackCount) {
+    	    beds.removeLast();
+    	}
     	for (int i = beds.size()-1 ;i >= 0; i--) {
     		RespawnConfig config = beds.get(i);
     		ServerLevel respawnLevel = this.server.getLevel(RespawnConfig.getDimensionOrDefault(config));
     		if (respawnLevel != null && config != null) {
-				Optional<ServerPlayer.RespawnPosAngle> respawn = ServerPlayer.findRespawnAndUseSpawnBlock(respawnLevel, config, false);
+				Optional<ServerPlayer.RespawnPosAngle> respawn = findRespawnAndUseSpawnBlock(respawnLevel, config, false);
 				if (respawn.isPresent()) {
 					if (this.respawnConfig == null) {
 						this.respawnConfig = config;
