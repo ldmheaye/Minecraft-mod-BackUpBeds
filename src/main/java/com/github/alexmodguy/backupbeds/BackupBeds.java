@@ -12,34 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
-    public static final MapCodec CODEC =
-        RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                Codec.INT.fieldOf("amount").forGetter(RestoresDeathPunishment::amount)
-            ).apply(instance, RestoresDeathPunishment::new)
-        );
 
-    public static final StreamCodec STREAM_CODEC =
-        StreamCodec.composite(
-            ByteBufCodecs.INT, RestoresDeathPunishment::amount,
-            RestoresDeathPunishment::new
-        );
-
-    @Override
-    public ConsumeEffect.Type getType() {
-        return BackupBeds.RESTORES_DEATH_PUNISHMENT;
-    }
-
-    @Override
-    public boolean apply(Level level, ItemStack stack, LivingEntity user) {
-        if (level.isClientSide()) return false;
-        if (user instanceof Player player) {
-            MediumCoreEvents.updateHealth(player,player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount);
-        }
-        return true;
-    }
-}
 @Mod("backupbeds")
 @EventBusSubscriber(modid = "backupbeds")
 public class BackupBeds {
