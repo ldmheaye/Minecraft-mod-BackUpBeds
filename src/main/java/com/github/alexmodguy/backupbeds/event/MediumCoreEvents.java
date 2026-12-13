@@ -16,7 +16,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.server.level.ServerLevel;
 
-import net.axosotle.food_api.register.AttributeRegistries;
 
 public class MediumCoreEvents {
     private static final Identifier DEATH_PUNISHMENT_MODIFIER_ID = Identifier.fromNamespaceAndPath("backupbeds", "death_punishment_modifier");
