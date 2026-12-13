@@ -171,7 +171,7 @@ public abstract class ServerPlayerMixin extends Player implements ServerPlayerAc
 		this.respawnConfig = null;
 		final Integer backupBedTrackCount = this.server.getWorldData().getGameRules().get(BackupBeds.SPAWNPOINT_MAX_COUNT);
     	while (beds.size() > backupBedTrackCount) {
-    	    beds.removeLast();
+    	    beds.remove(0);
     	}
     	for (int i = beds.size()-1 ;i >= 0; i--) {
     		RespawnConfig config = beds.get(i);
