@@ -35,7 +35,7 @@ public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
     public boolean apply(Level level, ItemStack stack, LivingEntity user) {
         if (level.isClientSide()) return false;
         if (user instanceof Player player) {
-            MediumCoreEvents.updateHealth(player,player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount)
+            MediumCoreEvents.updateHealth(player,player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount);
         }
         return true;
     }
@@ -69,18 +69,14 @@ public class BackupBeds {
         } else if (event.getRegistry().equals(BuiltInRegistries.CONSUME_EFFECT_TYPE)) {
             RESTORES_DEATH_PUNISHMENT = ConsumeEffect.Type.register(
                 ResourceLocation.fromNamespaceAndPath("backupbeds", "restores_death_punishment"),
-                    new ConsumeEffect.Type<>(
-                        RestoresDeathPunishment.CODEC,
-                        RestoresDeathPunishment.STREAM_CODEC
-                    )
-                );
-            });
+                new ConsumeEffect.Type<>(
+                    RestoresDeathPunishment.CODEC,
+                    RestoresDeathPunishment.STREAM_CODEC
+                )
+            );
         }
     }
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "backupbeds");
-    public static final Supplier<AttachmentType<Integer>> DEATH_PUNISHMENT_LEVEL = ATTACHMENT_TYPES.register(
-        "DeathPunishmentLevel", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("DeathPunishmentLevel")).copyOnDeath().build()
-    );
+    
     public BackupBeds(IEventBus modBus, ModContainer modContainer) {
         ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
         NeoForge.EVENT_BUS.register(new MediumCoreEvents());
