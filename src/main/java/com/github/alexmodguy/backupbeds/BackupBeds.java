@@ -23,6 +23,9 @@ public class BackupBeds {
     public static GameRule<Integer> SPAWNPOINT_MAX_COUNT;
     public static GameRule<Integer> DEATH_PUNISHMENT_SPEED;
     public static ConsumeEffect.Type<RestoresDeathPunishment> RESTORES_DEATH_PUNISHMENT;
+    public static final Supplier<AttachmentType<Integer>> DEATH_PUNISHMENT_LEVEL = ATTACHMENT_TYPES.register(
+        "DeathPunishmentLevel", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("DeathPunishmentLevel")).copyOnDeath().build()
+    );
     
     @SubscribeEvent
     static void registerSetup(RegisterEvent event) {
