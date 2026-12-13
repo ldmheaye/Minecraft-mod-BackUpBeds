@@ -4,5 +4,6 @@
   "block.backupbeds.set_spawn_3": "已设置第 3 个重生点",
   "block.backupbeds.set_spawn_n": "已设置第 %s 个重生点",
   "block.backupbeds.respawn_points_exceeded": "已达到最大重生点数量",
-  "block.backupbeds.removing_the_oldest_bed": "将移除最旧的重生点"
+  "block.backupbeds.removing_the_oldest_bed": "将移除最旧的重生点",
+  "gamerule.minecraft.spawnpoint_max_count": "最大重生点数量"
 }
