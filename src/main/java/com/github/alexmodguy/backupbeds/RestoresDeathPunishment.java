@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
 import com.mojang.serialization.Codec;
@@ -32,8 +33,12 @@ public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
     @Override
     public boolean apply(Level level, ItemStack stack, LivingEntity user) {
         if (level.isClientSide()) return false;
-        if (user instanceof Player player) {
-            int dataAmount = Math.max(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount, 0);
+        if (user instanceof Player player && level instanceof ServerLevel serverLevel) {
+            int amounte = amount;
+            if (amounte == 0) {
+                amounte = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
+            }
+            int dataAmount = Math.max(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amounte, 0);
             player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL,dataAmount);
             MediumCoreEvents.updateHealth(player,dataAmount);
         }
