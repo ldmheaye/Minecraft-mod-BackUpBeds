@@ -5,5 +5,6 @@
   "block.backupbeds.set_spawn_n": "%sth respawn point set",
   "block.backupbeds.respawn_points_exceeded": "Maximum respawn points exceeded",
   "block.backupbeds.removing_the_oldest_bed": "Removing the oldest bed",
-  "gamerule.minecraft.spawnpoint_max_count": "Spawnpoint max count"
+  "gamerule.minecraft.spawnpoint_max_count": "Spawnpoint max count",
+  "gamerule.minecraft.death_punishment_speed": "Death punishment speed"
 }
