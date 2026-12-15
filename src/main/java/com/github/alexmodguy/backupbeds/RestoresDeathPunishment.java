@@ -33,7 +33,9 @@ public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
     public boolean apply(Level level, ItemStack stack, LivingEntity user) {
         if (level.isClientSide()) return false;
         if (user instanceof Player player) {
-            MediumCoreEvents.updateHealth(player,player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount);
+            int dataAmount = Math.max(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amount, 0);
+            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL,dataAmount);
+            MediumCoreEvents.updateHealth(player,dataAmount);
         }
         return true;
     }
