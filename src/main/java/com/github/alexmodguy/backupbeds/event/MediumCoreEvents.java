@@ -37,7 +37,7 @@ public class MediumCoreEvents {
             if (level instanceof ServerLevel) {
                 ServerLevel serverLevel = (ServerLevel) level;
                 final Integer deathPunishmentLevel = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
-                player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel);
+                player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Math.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,65535));
             }
         }
     }
