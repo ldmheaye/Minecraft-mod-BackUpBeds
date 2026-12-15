@@ -31,12 +31,13 @@ public class MediumCoreEvents {
 
     @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
+        if (event.isCanceled()) return;
         if (event.getEntity() instanceof Player player) {
             Level level = player.level();
             if (level instanceof ServerLevel) {
                 ServerLevel serverLevel = (ServerLevel) level;
                 final Integer deathPunishmentLevel = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
-                player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, Math.clamp(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel,0,19));
+                player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL, player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) + deathPunishmentLevel);
             }
         }
     }
@@ -51,6 +52,7 @@ public class MediumCoreEvents {
 
     private static final Identifier MAX_HUNGER_ID = Identifier.fromNamespaceAndPath("food_api", "max_hunger");
     public static void updateHealth(Player player, int healthModifiedBy) {
+        healthModifiedBy = Math.clamp(healthModifiedBy,0,19);
         AttributeInstance attribute1 = player.getAttribute(Attributes.MAX_HEALTH);
         // 依赖模组https://github.com/AxosotleLabs/food-api
         AttributeInstance attribute2 = player.getAttribute(BuiltInRegistries.ATTRIBUTE.get(MAX_HUNGER_ID).orElse(null));
