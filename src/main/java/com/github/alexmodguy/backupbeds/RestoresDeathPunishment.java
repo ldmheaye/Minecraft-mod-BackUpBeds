@@ -38,8 +38,8 @@ public record RestoresDeathPunishment(int amount) implements ConsumeEffect {
             if (amounte == 0) {
                 amounte = serverLevel.getGameRules().get(BackupBeds.DEATH_PUNISHMENT_SPEED);
             }
-            int dataAmount = Math.max(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - amounte, 0);
-            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL,dataAmount);
+            int dataAmount = Math.max(player.getData(BackupBeds.DEATH_PUNISHMENT_LEVEL) - Math.clamp(amounte,-32768,32767), 0);
+            player.setData(BackupBeds.DEATH_PUNISHMENT_LEVEL,Math.min(65535,dataAmount));
             MediumCoreEvents.updateHealth(player,dataAmount);
         }
         return true;
